@@ -4,14 +4,11 @@ console.log('Background service worker initialized.');
 
 chrome.runtime.onInstalled.addListener(() => {
     console.log('GPT Box Extension installed');
-});
 
-// Listener for context menus
-chrome.runtime.onInstalled.addListener(() => {
     chrome.contextMenus.create({
         id: "gpt-box-summarize",
         title: "Summarize with GPT Box",
-        contexts: ["selection"]
+        contexts: ["all"]
     });
 });
 
@@ -19,10 +16,16 @@ chrome.contextMenus.onClicked.addListener((info, tab) => {
     if (info.menuItemId === "gpt-box-summarize" && tab?.id) {
         const text = info.selectionText;
         if (text) {
-            // Send message to content script to open summarize dialog
+            // Send message to content script to open summarize dialog with text
             chrome.tabs.sendMessage(tab.id, {
                 type: "OPEN_SUMMARIZE",
                 payload: { text }
+            });
+        } else {
+            // Send empty message to just open it
+            chrome.tabs.sendMessage(tab.id, {
+                type: "OPEN_SUMMARIZE",
+                payload: { text: "Please help me summarize this page or answer my questions about it." }
             });
         }
     }
