@@ -1,0 +1,36 @@
+{
+    "manifest_version": 3,
+    "name": "GPT Box",
+    "version": "1.0.0",
+    "description": "Browser extension that deeply integrates ChatGPT/Ollama/LM Studio into your browser.",
+    "action": {
+        "default_title": "Open GPT Box Options"
+    },
+    "options_ui": {
+        "page": "index.html",
+        "open_in_tab": true
+    },
+    "permissions": [
+        "storage",
+        "activeTab",
+        "scripting",
+        "contextMenus"
+    ],
+    "host_permissions": [
+        "<all_urls>"
+    ],
+    "background": {
+        "service_worker": "src/background.ts",
+        "type": "module"
+    },
+    "content_scripts": [
+        {
+            "matches": [
+                "<all_urls>"
+            ],
+            "js": [
+                "src/content.tsx"
+            ]
+        }
+    ]
+}
